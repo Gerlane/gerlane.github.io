@@ -123,6 +123,7 @@ if (!calm) {
     root.classList.add('pin'); wire();
     const run = () => Math.max(0, list.offsetLeft + list.scrollWidth - innerWidth);
     const ride = gsap.to(list, { x: () => -run(), ease: 'none', scrollTrigger: { trigger: '.path', start: 'top top', end: () => '+=' + run(), pin: true, scrub: .5, invalidateOnRefresh: true, onRefreshInit: wire } });
+    gsap.fromTo('.hint b', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.path', start: 'top top', end: () => '+=' + run(), scrub: .5, invalidateOnRefresh: true } });
     jobs.forEach((j, i) => {
       if (j.offsetLeft > innerWidth * .6) gsap.from(j, { y: 130, scale: .82, rotation: i % 2 ? 5 : -5, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: j, containerAnimation: ride, start: 'left 100%', end: 'left 66%', scrub: true } });
       if (paths[i - 1]) draw(i - 1, (tip) => ({ trigger: j, containerAnimation: ride, start: tip ? 'left 73%' : 'left 100%', end: tip ? 'left 70%' : 'left 72%', scrub: true }));
