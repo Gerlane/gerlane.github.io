@@ -237,6 +237,4 @@ kbd.on{background:var(--lime)}
   .talk h2{font-size:12vw}
 }
 @media(max-width:380px){.lab{font-size:14px}}
-.calm .hint i{display:none!important}.calm .hint svg{animation:none}.calm *{transition-duration:.01ms!important}
-.calma{position:fixed;left:14px;bottom:14px;z-index:60;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
 @media(max-width:350px){html:not(.pin) .hint span{font-size:15px}.bar{font-size:13px}.bar a{padding-inline:11px}}
