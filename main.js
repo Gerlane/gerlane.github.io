@@ -47,7 +47,7 @@ const tips = paths.map(() => {
 const pinned = () => root.classList.contains('pin');
 function wire() {
   jobs.slice(1, -1).forEach((b, i) => {
-    const a = jobs[i], gap = wide.matches ? 42 : 36;
+    const a = jobs[i], gap = b.querySelector('.tag').offsetHeight + 8; /* a etiqueta pode ter duas linhas */
     if (pinned()) { /* de lado: sai do meio de um quadro e entra no próximo */
       const x1 = a.offsetLeft + a.offsetWidth, x2 = b.offsetLeft - 8, y1 = a.offsetTop + a.offsetHeight * .55, y2 = b.offsetTop + b.offsetHeight * .4, m = (x1 + x2) / 2;
       paths[i].setAttribute('d', `M${x1} ${y1}C${m + 10} ${y1} ${m - 10} ${y2} ${x2} ${y2}`);

@@ -179,7 +179,7 @@ kbd.on{background:var(--lime)}
   .dock{order:0;min-height:0;height:min(460px,60vh)}
   .jobs{display:block}
   .job{width:auto;min-height:0}
-  .job+.job{margin-top:100px}
+  .job+.job{margin-top:128px}
   .strip{flex-direction:column;height:280px;gap:4px}
   .strip span,.strip .thin{font-size:15px;padding:0 14px;display:flex;align-items:center;min-height:27px}
   .talk{min-height:400px}
@@ -187,3 +187,4 @@ kbd.on{background:var(--lime)}
 }
 @media(max-width:380px){.lab{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+@media(max-width:350px){.bar{font-size:13px}.bar a{padding-inline:11px}}
