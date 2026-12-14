@@ -22,7 +22,7 @@ const links = $$('.bar a'), dock = $('#dock'), dock2 = $('#dock2');
 let badge = null, was = null;
 function follow() {
   let cur = links[0];
-  for (const l of links) if ($(l.hash).getBoundingClientRect().top <= innerHeight * .55) cur = l;
+  for (const l of links) if (l.offsetWidth && $(l.hash).getBoundingClientRect().top <= innerHeight * .55) cur = l;
   links.forEach((l) => (l === cur ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
   if (!badge) return;
   const spot = dock2.getBoundingClientRect().top < innerHeight * 1.2 ? dock2 : dock;
@@ -137,7 +137,8 @@ if (!calm) {
     });
   });
 
-  $$('.case').forEach((el) => gsap.from(el, { y: 120, scale: .9, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 62%', scrub: .4 } }));
+  $$('.case, .gain').forEach((el) => gsap.from(el, { y: 120, scale: .9, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 62%', scrub: .4 } }));
+  gsap.fromTo('.race .run', { clipPath: 'inset(0 100% 0 0 round 12px)' }, { clipPath: 'inset(0 0% 0 0 round 12px)', stagger: .4, ease: 'power2.inOut', scrollTrigger: { trigger: '.g-time', start: 'top 70%', end: 'top 25%', scrub: .5 } });
   gsap.fromTo('.strip', { clipPath: 'inset(0 100% 0 0 round 10px)' }, { clipPath: 'inset(0 0% 0 0 round 10px)', ease: 'power2.inOut', scrollTrigger: { trigger: '.c-tempo', start: 'top 70%', end: 'top 30%', scrub: .5 } });
 }
 
