@@ -1,5 +1,14 @@
 const root = document.documentElement;
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Os efeitos aparecem sempre. Quem desligou as animações no sistema ganha um botão para pará-los. */
+const less = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let calm = false; try { calm = less && localStorage.getItem('movimento') === 'nao'; } catch {}
+root.classList.toggle('calm', calm);
+if (less) {
+  const b = document.createElement('button');
+  b.className = 'calma'; b.type = 'button'; b.textContent = calm ? 'Ligar animações' : 'Desligar animações';
+  b.addEventListener('click', () => { try { localStorage.setItem('movimento', calm ? 'sim' : 'nao'); } catch {} location.reload(); });
+  document.querySelector('.bar').after(b);
+}
 const wide = matchMedia('(min-width: 901px)');
 const $ = (q) => document.querySelector(q), $$ = (q) => [...document.querySelectorAll(q)];
 gsap.registerPlugin(ScrollTrigger);
