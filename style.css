@@ -89,8 +89,13 @@ small,figcaption{font-size:15px;line-height:1.45}
 .job ul{list-style:none}
 .job ul li{padding:10px 0;border-top:2px solid rgba(46,27,102,.22)}
 .job.ink ul li{border-color:rgba(255,255,255,.3)}
-/* aviso: só aparece quando a Jornada corre de lado */
-.hint{display:none}
+/* aviso: de lado em telas grandes; para baixo no celular e em telas baixas, com a barra presa sob o menu */
+.hint em{font-style:normal}
+html:not(.pin) .top,html:not(.pin) .hint{display:contents}
+html:not(.pin) .hint span{margin-top:20px;font-size:19px;font-weight:700;line-height:1.3}
+html:not(.pin) .hint svg{rotate:90deg;margin-left:2px}
+html:not(.pin) .hint i{position:sticky;top:86px;z-index:20;width:min(300px,70vw);margin:22px auto 0;height:7px;box-shadow:0 0 0 4px var(--board)}
+.pin .down,html:not(.pin) .side{display:none}
 .pin .path .top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .pin .hint{display:block;font-size:19px;font-weight:700;line-height:1.3}
 .hint span{display:flex;align-items:center;gap:12px}
@@ -108,6 +113,28 @@ small,figcaption{font-size:15px;line-height:1.45}
 .pin .job ul li{padding:8px 0}
 .edu{display:grid;gap:18px}
 .edu dt{font-size:20px;font-weight:700;line-height:1.3}
+
+/* telas muito grandes: a Jornada cresce junto */
+@media(min-width:1700px) and (min-height:900px){
+  .pin .hint{font-size:24px}
+  .pin .jobs{gap:140px}
+  .pin .job{width:600px;min-height:430px;font-size:20px;padding:38px 42px}
+  .pin .job.long{width:800px}
+  .pin .job h3{font-size:48px}
+  .pin .frame>.tag{font-size:19px}
+}
+@media(min-width:2400px) and (min-height:1200px){
+  .pin .path{padding-top:150px}
+  .pin .path h2{font-size:140px}
+  .pin .hint{font-size:32px}
+  .pin .hint i{height:11px}
+  .pin .jobs{gap:180px}
+  .pin .job{width:800px;min-height:580px;font-size:27px;padding:52px 56px}
+  .pin .job.long{width:1060px}
+  .pin .job h3{font-size:64px;margin-bottom:28px}
+  .pin .frame>.tag{font-size:25px}
+  .pin .edu dt{font-size:29px}
+}
 
 /* Resultados */
 .gains{padding-top:clamp(110px,17vh,180px)}
@@ -185,6 +212,8 @@ kbd.on{background:var(--lime)}
   body{font-size:17px}
   .bar{top:12px;font-size:15px;border-radius:17px;padding:6px;gap:0}
   .bar a{padding:10px 13px;border-radius:11px}
+  html:not(.pin) .hint i{top:69px;width:auto;height:6px;margin-top:16px;box-shadow:0 0 0 3px var(--board)}
+  html:not(.pin) .hint span{font-size:17px}
   .bar a[href="#hero"],.bar a[href="#resultados"]{display:none}
   .hero{--fs:20.2vw;min-height:520px}
   .hero .edge{display:none}
@@ -208,5 +237,5 @@ kbd.on{background:var(--lime)}
   .talk h2{font-size:12vw}
 }
 @media(max-width:380px){.lab{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
-@media(max-width:350px){.bar{font-size:13px}.bar a{padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){.hint i{display:none!important}.hint svg{animation:none}*{transition-duration:.01ms!important}}
+@media(max-width:350px){html:not(.pin) .hint span{font-size:15px}.bar{font-size:13px}.bar a{padding-inline:11px}}

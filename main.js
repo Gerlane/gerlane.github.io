@@ -131,6 +131,7 @@ if (!calm) {
     return () => { root.classList.remove('pin'); gsap.set([list, ...jobs], { clearProps: 'all' }); wire(); };
   });
   mm.add('not all and (min-width: 901px) and (min-height: 600px)', () => {
+    gsap.fromTo('.hint b', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: list, start: 'top 60%', end: 'bottom 75%', scrub: .3 } });
     jobs.forEach((j, i) => {
       gsap.from(j, { y: 120, scale: .9, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: j, start: 'top bottom', end: 'top 62%', scrub: .4 } });
       if (paths[i - 1]) draw(i - 1, (tip) => ({ trigger: j, start: tip ? 'top 70%' : 'top 108%', end: tip ? 'top 66%' : 'top 68%', scrub: .4 }));
