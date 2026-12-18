@@ -245,3 +245,26 @@ kbd.on{background:var(--lime)}
 }
 @media(max-width:380px){.lab{font-size:14px}}
 @media(max-width:350px){html:not(.pin) .hint span{font-size:15px}.bar{font-size:13px}.bar a{padding-inline:11px}}
+/* Ordem de assinatura */
+.c-ordem{grid-column:1/13;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(26px,3vw,44px);align-items:start}
+.ordem-txt{display:flex;flex-direction:column;gap:clamp(20px,2.2vw,30px)}
+.ordem{background:var(--ink);color:#fff;border-radius:14px;padding:clamp(18px,2vw,26px);display:grid;gap:14px}
+.ordem-tit{font-weight:700}
+.ordem-lista{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.ordem-lista li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px}
+.ordem-pos{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--haze);font-weight:800}
+.ordem-nome{font-weight:700;line-height:1.2}
+.ordem-st{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--board)}
+.ordem-lista li.vez .ordem-st{background:var(--lime)}
+.ordem-lista li.feito{opacity:.7}.ordem-lista li.feito .ordem-st{background:var(--haze)}
+.ordem-setas{display:flex;gap:6px}
+.ordem-setas button{width:38px;height:38px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:800 18px/1 Figtree,sans-serif;cursor:pointer}
+.ordem-setas button:disabled{opacity:.3;cursor:default}
+.ordem-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.ordem-acoes button{min-height:44px;padding:0 18px;border-radius:12px;border:0;font:700 16px Figtree,sans-serif;cursor:pointer;background:var(--lime);color:var(--ink)}
+.ordem-acoes .ordem-reset{background:transparent;color:#fff;border:2px solid #fff}
+.ordem small{opacity:.8;font-size:13px}
+@media(max-width:900px){.c-ordem{grid-template-columns:1fr}}
+.stats dt{white-space:nowrap}
+.ordem-st{white-space:nowrap}
+@media(max-width:560px){.ordem{padding:16px}.ordem-lista li{gap:8px;padding:10px}.ordem-pos{width:32px;height:32px;font-size:15px}.ordem-nome{font-size:16px}.ordem-setas{gap:4px}.ordem-setas button{width:34px;height:34px}}

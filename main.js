@@ -174,3 +174,32 @@ opts.forEach((o) => o.addEventListener('click', () => {
 }));
 
 document.fonts.ready.then(() => { wire(); ScrollTrigger.refresh(); follow(); });
+
+/* ---- Central de Assinaturas: ordem por grupos ---- */
+(() => {
+  const lista = document.querySelector('.ordem-lista'); if (!lista) return;
+  const base = ['Quem solicitou', 'Gestão da área', 'Diretoria'];
+  let grupos, feitos;
+  const reset = () => { grupos = base.slice(); feitos = 0; draw(); };
+  function draw() {
+    lista.innerHTML = '';
+    grupos.forEach((g, i) => {
+      const st = i < feitos ? 'Assinado' : i === feitos ? 'Recebe agora' : 'Aguardando o grupo ' + i;
+      const li = document.createElement('li');
+      li.className = i < feitos ? 'feito' : i === feitos ? 'vez' : '';
+      li.innerHTML = `<span class="ordem-pos">${i + 1}º</span><span><span class="ordem-nome">Grupo ${i + 1}: ${g}</span><br><span class="ordem-st">${st}</span></span><span class="ordem-setas"><button type="button" aria-label="Subir ${g}" data-i="${i}" data-d="-1">↑</button><button type="button" aria-label="Descer ${g}" data-i="${i}" data-d="1">↓</button></span>`;
+      li.querySelectorAll('button').forEach((b) => { const j = i + +b.dataset.d; b.disabled = i < feitos || j < feitos || j >= grupos.length; });
+      lista.append(li);
+    });
+    document.querySelector('.ordem-assinar').disabled = feitos >= grupos.length;
+  }
+  lista.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i, j = i + +b.dataset.d;
+    [grupos[i], grupos[j]] = [grupos[j], grupos[i]]; draw();
+    lista.querySelectorAll('button')[j * 2 + (b.dataset.d === '1' ? 1 : 0)]?.focus();
+  });
+  document.querySelector('.ordem-assinar').addEventListener('click', () => { if (feitos < grupos.length) { feitos++; draw(); } });
+  document.querySelector('.ordem-reset').addEventListener('click', reset);
+  reset();
+})();
