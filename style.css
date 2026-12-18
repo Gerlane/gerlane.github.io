@@ -268,3 +268,8 @@ kbd.on{background:var(--lime)}
 .stats dt{white-space:nowrap}
 .ordem-st{white-space:nowrap}
 @media(max-width:560px){.ordem{padding:16px}.ordem-lista li{gap:8px;padding:10px}.ordem-pos{width:32px;height:32px;font-size:15px}.ordem-nome{font-size:16px}.ordem-setas{gap:4px}.ordem-setas button{width:34px;height:34px}}
+.pm{display:grid;gap:0;border-top:2px solid var(--ink)}
+.pm div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid rgba(46,27,102,.25)}
+.pm dt{font-weight:800}
+.pm dd{line-height:1.45}
+@media(max-width:560px){.pm div{grid-template-columns:1fr;gap:2px}}
