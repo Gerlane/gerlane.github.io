@@ -284,3 +284,4 @@ kbd.on{background:var(--lime)}
 @media(min-width:561px){.c-tempo .strip span:not(.gap){min-width:max-content}}
 .result{background:var(--lime);border-radius:12px;padding:16px 20px;font-weight:600;line-height:1.45}
 .result b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.c-ordem{grid-column:1/8;grid-template-columns:minmax(0,1fr)}

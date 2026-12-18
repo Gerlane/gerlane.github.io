@@ -140,7 +140,6 @@ if (!calm) {
 
   $$('.case, .gain').forEach((el) => gsap.from(el, { y: 120, scale: .9, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 62%', scrub: .4 } }));
   gsap.fromTo('.race .run', { clipPath: 'inset(0 100% 0 0 round 12px)' }, { clipPath: 'inset(0 0% 0 0 round 12px)', stagger: .4, ease: 'power2.inOut', scrollTrigger: { trigger: '.g-time', start: 'top 70%', end: 'top 25%', scrub: .5 } });
-  gsap.fromTo('.strip', { clipPath: 'inset(0 100% 0 0 round 10px)' }, { clipPath: 'inset(0 0% 0 0 round 10px)', ease: 'power2.inOut', scrollTrigger: { trigger: '.c-tempo', start: 'top 70%', end: 'top 30%', scrub: .5 } });
 }
 
 /* ---- Fusion: validação de CNPJ alfanumérico (módulo 11, valor = código ASCII - 48) ---- */
