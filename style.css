@@ -299,3 +299,9 @@ kbd.on{background:var(--lime)}
 .c-ordem .stats{grid-template-columns:1fr}
 .c-ordem .stats div+div{border-left:0;border-top:2px solid var(--haze)}
 @media(max-width:900px){.c-ordem{grid-template-columns:1fr}}
+.c-fusion .cnpj{margin-top:0}
+.c-fusion,.c-vai{align-self:start}
+.shot{display:grid;gap:8px}
+.shot img{width:100%;height:auto;border-radius:12px;border:2px solid var(--ink);display:block}
+.shot figcaption{font-size:14px}
+.shot img{aspect-ratio:1280/540;object-fit:cover;object-position:top}
