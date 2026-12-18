@@ -273,3 +273,12 @@ kbd.on{background:var(--lime)}
 .pm dt{font-weight:800}
 .pm dd{line-height:1.45}
 @media(max-width:560px){.pm div{grid-template-columns:1fr;gap:2px}}
+.c-tempo .strip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.c-tempo .strip{flex-direction:column;height:auto}.c-tempo .strip span{min-height:38px}}
+.c-tempo .stats{background:var(--board)}
+.c-tempo .strip span{display:flex;flex-direction:column;gap:2px}
+.c-tempo .strip b{font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.c-tempo .strip .big{font-size:15px;letter-spacing:0}
+.c-tempo .strip .gap{padding-inline:4px}.c-tempo .strip .gap b{font-size:16px}.c-tempo .strip i{display:none;font-style:normal}
+@media(max-width:560px){.c-tempo .strip span{flex-direction:row;align-items:center;gap:10px}.c-tempo .strip b{font-size:20px;min-width:52px}.c-tempo .strip .gap{padding-inline:12px}.c-tempo .strip .gap b{font-size:20px}.c-tempo .strip i{display:inline}}
+@media(min-width:561px){.c-tempo .strip span:not(.gap){min-width:max-content}}
