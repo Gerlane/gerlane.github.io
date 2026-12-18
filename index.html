@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23BFD24A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='21' text-anchor='middle' fill='%232E1B66'%3EG%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <a class="skip" href="#sobre">Pular para o conteúdo</a>
@@ -143,6 +143,16 @@
       <div class="copy"><h3>Lead time de UX 95% menor</h3><p>Era o tempo para apresentar uma feature nova, com protótipo e especificação. Passamos a usar as regras de negócio já definidas e a prototipar direto em HTML. Assim, todo mundo via a feature tomando forma.</p></div>
       <dl class="race"><div><dt>Antes</dt><dd><span class="run">100% do tempo</span></dd></div><div class="now"><dt>Depois</dt><dd><span class="run"></span>5% do tempo (−95%)</dd></div></dl>
     </article>
+    <article class="gain frame c-fusion lilac">
+      <span class="tag">Fusion, Neomind</span>
+      <div class="fusion-txt"><div class="copy"><h3>Novo CNPJ no ar, no prazo e sem bug crítico</h3><p>A Receita passou a emitir CNPJ com letras, e o Fusion, plataforma de processos e documentos, precisava aceitar o novo formato. Como PO, revisei a especificação do campo na tela e da validação na API: todo campo de CNPJ deixou de ser número e passou a ser texto.</p></div>
+      <dl class="stats"><div><dt>100%</dt><dd>entregue no prazo</dd></div><div><dt>100%</dt><dd>sem bug crítico após liberar</dd></div><div><dt>100%</dt><dd>dos campos de CNPJ viraram texto</dd></div></dl></div>
+      <form class="cnpj" novalidate>
+        <label for="cnpj">Teste um CNPJ</label>
+        <input id="cnpj" value="12.ABC.345/01DE-35" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cnpj-msg">
+        <output id="cnpj-msg" for="cnpj" aria-live="polite">Válido</output>
+      </form>
+    </article>
     <article class="gain frame lime">
       <span class="tag">Regras no Obsidian</span>
       <h3>O novo sem quebrar o antigo</h3><p>Reuni 237 especificações no Obsidian. Antes de propor algo novo, consulto as regras que já existem e vejo o que pode ser afetado.</p>
@@ -157,16 +167,6 @@
 <section id="trabalhos" class="works wrap">
   <h2>Trabalhos</h2>
   <div class="grid">
-    <article class="case frame c-fusion lilac">
-      <span class="tag">Fusion, Neomind</span>
-      <div class="copy"><h3>Novo CNPJ no ar, no prazo e sem bug crítico</h3><p>A Receita passou a emitir CNPJ com letras, e o Fusion, plataforma de processos e documentos, precisava aceitar o novo formato. Como PO, revisei a especificação do campo na tela e da validação na API: todo campo de CNPJ deixou de ser número e passou a ser texto.</p></div>
-      <dl class="stats"><div><dt>100%</dt><dd>entregue no prazo</dd></div><div><dt>100%</dt><dd>sem bug crítico após liberar</dd></div><div><dt>100%</dt><dd>dos campos de CNPJ viraram texto</dd></div></dl>
-      <form class="cnpj" novalidate>
-        <label for="cnpj">Teste um CNPJ</label>
-        <input id="cnpj" value="12.ABC.345/01DE-35" maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cnpj-msg">
-        <output id="cnpj-msg" for="cnpj" aria-live="polite">Válido</output>
-      </form>
-    </article>
     <article class="case frame c-vai lime">
       <span class="tag">IA. PM Workshop</span>
       <div class="copy"><h3>Agora vAI: metas que passam de janeiro</h3></div>
@@ -176,6 +176,12 @@
         <div><dt>Execução</dt><dd>Em um dia, eu e mais três pessoas fomos do PRD ao deploy, passando por design, desenvolvimento e testes, com IA e Replit.</dd></div>
       </dl>
       <figure class="shot"><img src="assets/agora-vai-app.jpg" width="1280" height="678" loading="lazy" alt="Tela inicial do app Agora vAI, com a mensagem Não precisa ser perfeito. Precisa continuar."><figcaption>Tela do app que publicamos no workshop.</figcaption></figure>
+    </article>
+    <article class="case frame c-bugs ink">
+      <span class="tag">Fluxo com Claude e Obsidian</span>
+      <div class="copy"><h3>É bug ou é regra?</h3><p>Criei um fluxo em que a IA consulta as especificações do produto antes de dar o parecer. Ela analisa o relato e rascunha a resposta. Eu testo em homologação e decido.</p></div>
+      <dl class="triage"><div><dt>O relato</dt><dd>O botão de salvar não aparece para mim.</dd></div><div><dt>A especificação</dt><dd>Salvar aparece só para quem pode editar.</dd></div><div class="verdict"><dt>A triagem</dt><dd>Não é bug, é regra.</dd></div></dl>
+      <small>Exemplo criado para este portfólio.</small>
     </article>
     <article class="case frame c-ordem haze">
       <span class="tag">Central de Assinaturas, Fusion</span>
@@ -191,12 +197,6 @@
         </dl>
       </div>
       <dl class="stats"><div><dt>2</dt><dd>plataformas no benchmark</dd></div><div><dt>3 → 1</dt><dd>descrições conflitantes viraram uma regra</dd></div><div><dt>2</dt><dd>formas de reordenar</dd></div></dl>
-    </article>
-    <article class="case frame c-bugs ink">
-      <span class="tag">Fluxo com Claude e Obsidian</span>
-      <div class="copy"><h3>É bug ou é regra?</h3><p>Criei um fluxo em que a IA consulta as especificações do produto antes de dar o parecer. Ela analisa o relato e rascunha a resposta. Eu testo em homologação e decido.</p></div>
-      <dl class="triage"><div><dt>O relato</dt><dd>O botão de salvar não aparece para mim.</dd></div><div><dt>A especificação</dt><dd>Salvar aparece só para quem pode editar.</dd></div><div class="verdict"><dt>A triagem</dt><dd>Não é bug, é regra.</dd></div></dl>
-      <small>Exemplo criado para este portfólio.</small>
     </article>
     <article class="case frame c-keys pink">
       <span class="tag">Instagram</span>
@@ -219,6 +219,6 @@
 <script src="lib/three.min.js"></script>
 <script src="assets/foto.js"></script>
 <script src="badge.js"></script>
-<script src="main.js?v=15"></script>
+<script src="main.js?v=16"></script>
 </body>
 </html>
