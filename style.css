@@ -305,3 +305,4 @@ kbd.on{background:var(--lime)}
 .shot img{width:100%;height:auto;border-radius:12px;border:2px solid var(--ink);display:block}
 .shot figcaption{font-size:14px}
 .shot img{aspect-ratio:1280/540;object-fit:cover;object-position:top}
+@media(min-width:901px){.gain:not(.g-time){grid-column:span 6}}
