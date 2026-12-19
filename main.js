@@ -202,3 +202,31 @@ document.fonts.ready.then(() => { wire(); ScrollTrigger.refresh(); follow(); });
   document.querySelector('.ordem-reset').addEventListener('click', reset);
   reset();
 })();
+
+/* ---- Animações dos resultados ---- */
+if (!calm) {
+  /* números contam do zero quando o card aparece */
+  $$('.num').forEach((el) => {
+    const to = +el.dataset.to, n = { v: 0 };
+    el.textContent = '0';
+    ScrollTrigger.create({ trigger: el, start: 'top 82%', once: true, onEnter: () => gsap.to(n, { v: to, duration: 1.6, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(n.v); } }) });
+  });
+
+  /* o campo de CNPJ se digita sozinho e o selo aparece no fim */
+  let mexeu = false;
+  input.addEventListener('focus', () => { mexeu = true; });
+  const alvo = '12ABC34501DE35';
+  input.value = ''; check(); gsap.set(msg, { autoAlpha: 0 });
+  input.addEventListener('input', () => gsap.set(msg, { autoAlpha: 1 }));
+  ScrollTrigger.create({ trigger: form, start: 'bottom 95%', once: true, onEnter: () => {
+    if (mexeu) return;
+    const tl = gsap.timeline({ delay: .3 });
+    [...alvo].forEach((_, i) => tl.call(() => { if (!mexeu) { input.value = alvo.slice(0, i + 1); check(); } }, null, i * .11));
+    tl.fromTo(msg, { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(3)' });
+  } });
+
+  /* triagem: relato, especificação e, por último, o veredito */
+  gsap.timeline({ scrollTrigger: { trigger: '.triage', start: 'top 85%', end: 'top 40%', scrub: .4 } })
+    .from('.triage > div:not(.verdict)', { y: 50, opacity: 0, stagger: .5, ease: 'power2.out' })
+    .from('.triage .verdict', { y: 30, scale: .8, rotation: -4, opacity: 0, ease: 'back.out(2)' }, '+=.2');
+}
